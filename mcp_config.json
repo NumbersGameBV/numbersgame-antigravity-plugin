@@ -1,0 +1,34 @@
+{
+  "mcpServers": {
+    "numbers-game": {
+      "url": "https://mcp.numbersgame.xyz/mcp"
+    },
+    "numbers-game-ramp": {
+      "url": "https://ramp.numbersgame.xyz/mcp"
+    },
+    "numbers-game-square": {
+      "url": "https://square.numbersgame.xyz/mcp"
+    },
+    "numbers-game-shopify": {
+      "url": "https://shopify.numbersgame.xyz/mcp"
+    },
+    "numbers-game-bill": {
+      "url": "https://bill.numbersgame.xyz/mcp"
+    },
+    "numbers-game-brex": {
+      "url": "https://brex.numbersgame.xyz/mcp"
+    },
+    "numbers-game-rillet": {
+      "url": "https://rillet.numbersgame.xyz/mcp"
+    },
+    "numbers-game-exact": {
+      "url": "https://exact.numbersgame.xyz/mcp"
+    },
+    "numbers-game-campfire": {
+      "url": "https://campfire.numbersgame.xyz/mcp"
+    },
+    "numbers-game-email-drive": {
+      "url": "https://workspace.numbersgame.xyz/mcp"
+    }
+  }
+}
