@@ -1,0 +1,16 @@
+{
+  "name": "numbers-game",
+  "displayName": "NumbersGame",
+  "version": "1.94.7",
+  "description": "QuickBooks Online, Xero and Exact Online bookkeeping in Antigravity: month-end close, book reviews, bank feed coding and reconciliations through NumbersGame.",
+  "logo": "./assets/logo.png",
+  "author": {
+    "name": "Numbers Game B.V.",
+    "email": "support@numbersgame.xyz",
+    "url": "https://www.numbersgame.xyz"
+  },
+  "homepage": "https://www.numbersgame.xyz",
+  "repository": "https://github.com/NumbersGameBV/numbersgame-antigravity-plugin",
+  "license": "LicenseRef-NumbersGame-Proprietary",
+  "keywords": ["quickbooks", "xero", "exact-online", "bookkeeping", "accounting", "month-end-close", "reconciliation"]
+}
