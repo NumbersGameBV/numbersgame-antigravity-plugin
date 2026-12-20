@@ -1,0 +1,36 @@
+## Available Tools
+
+Every tool, by family. If a tool is named here, it is available on a QuickBooks company.
+
+- **Data Tools:** `qbo_report_general_ledger`, `qbo_report_profit_and_loss`, `qbo_report_profit_and_loss_by_class`, `qbo_report_balance_sheet`, `qbo_report_ar_aging`, `qbo_report_ap_aging`, `export_financials_xlsx`, `qbo_report_cash_flow`, `qbo_report_transaction_list`, `qbo_report_trial_balance`, `search_budgets`, `get_budget`, `qbo_report_budget_vs_actuals`, `qbo_report_deferred_revenue_schedule`
+- **Transaction Tools:** `create_purchase`, `update_purchase`, `delete_purchase`, `create_deposit`, `update_deposit`, `delete_deposit`, `create_transfer`, `update_transfer`, `delete_transfer`, `create_payment`, `update_payment`, `void_payment`, `get_payment`, `create_time_activity`, `update_time_activity`, `search_time_activities`, `create_journal_entry`, `update_journal_entry`, `delete_journal_entry`, `create_invoice`, `read_invoice`, `update_invoice`, `create_bill`, `get_bill`, `update_bill`, `delete_bill`, `create_bill_payment`, `get_bill_payment`, `update_bill_payment`, `delete_bill_payment`, `create_estimate`, `get_estimate`, `update_estimate`
+- **Sales Documents:** `create_sales_receipt`, `get_sales_receipt`, `search_sales_receipts`, `update_sales_receipt`, `delete_sales_receipt`, `create_credit_memo`, `get_credit_memo`, `search_credit_memos`, `update_credit_memo`, `delete_credit_memo`, `apply_credit_memo`, `unapply_credit_memo`, `create_refund_receipt`, `get_refund_receipt`, `search_refund_receipts`, `update_refund_receipt`, `delete_refund_receipt`, `get_document_pdf`
+- **Purchase Documents:** `create_purchase_order`, `get_purchase_order`, `search_purchase_orders`, `update_purchase_order`, `delete_purchase_order`, `convert_purchase_order_to_bill`, `create_vendor_credit`, `get_vendor_credit`, `search_vendor_credits`, `update_vendor_credit`, `delete_vendor_credit`, `apply_vendor_credit`
+- **Void Tools:** `void_invoice`, `void_payment`
+- **Send Tools:** `send_invoice_email`, `send_estimate_email`, `send_purchase_order`, `send_sales_receipt`, `send_credit_memo`, `list_overdue_invoices`, `send_overdue_invoice_reminders`
+- **Bulk Posting:** `bulk_create_transactions`, `get_csv_import_run`, `reverse_csv_import`, `list_held_statement_lines`, `resolve_statement_lines`
+- **Account & Entity Management Tools:** `create_account`, `update_account`, `create_customer`, `get_customer`, `update_customer`, `create_vendor`, `get_vendor`, `update_vendor`, `create_employee`, `get_employee`, `update_employee`, `create_item`, `read_item`, `update_item`
+- **Classification Tools:** `create_class`, `get_class`, `update_class`, `search_classes`, `create_department`, `get_department`, `update_department`, `search_departments`, `bulk_assign_classification`
+- **Budget Tools:** `create_budget`, `update_budget`, `delete_budget`
+- **Vendor Mapping or Bank Rules Tools:** `get_vendor_mappings`, `upsert_vendor_mapping`, `add_descriptor_aliases`
+- **Payroll Tools:** `search_employees`, `get_employee`, `report_payroll_costs`, `set_employee_departments`
+- **Task Tools:** `list_tasks`, `create_task`, `update_task_status`, `update_task_labels`, `create_task_schedule`
+- **Report Run Tools:** `list_report_types`, `start_report_run`, `complete_report_run`, `list_report_runs`, `get_report_run`
+- **Report Template Tools:** `list_report_templates`, `run_report_template`, `write_report_commentary`, `set_report_account_group`, `get_report_run`
+- **Library Tools:** `list_library`, `get_library_entry`, `save_library_entry`, `publish_library_draft`, `discard_library_draft`, `revert_library_entry`, `delete_library_entry`, `attach_instruction`
+- **Firm Features:** `list_features`, `set_feature`
+- **Slack Tools:** `refresh_client_canvas`
+- **Client Portal Tools:** `list_client_requests`, `get_client_request`, `create_client_request`, `send_client_batch`, `set_client_visibility`, `set_close_status`, `list_client_users`, `invite_client_user`, `get_portal_usage`
+- **Search & Lookup Tools:** `search_purchases`, `search_deposits`, `search_transfers`, `search_journal_entries`, `search_invoices`, `search_bills`, `search_customers`, `search_vendors`, `search_bill_payments`, `search_estimates`, `search_employees`, `search_items`, `search_sales_receipts`, `search_credit_memos`, `search_refund_receipts`, `search_purchase_orders`, `search_vendor_credits`, `search_bank_transactions`, `search_classes`, `search_departments`, `search_accounts`, `search_help`, `get_help_article`, `submit_feedback`, `get_purchase`, `get_deposit`, `get_transfer`, `get_journal_entry`
+- **Bank Feed Tools:** `list_plaid_items`, `list_plaid_accounts`, `refresh_live_bank_balance`, `plaid_sync_status`, `search_plaid_transactions`, `plaid_transactions_summary`, `propose_bank_coding`, `preview_bulk_classification`, `book_bank_transaction`, `bulk_book_bank_transactions`, `reverse_bank_booking`, `list_held_bank_transactions`, `get_booking_run`, `update_booking_run`, `post_booking_run`, `set_accounting_policy`, `mark_plaid_transaction_ignored`, `report_bank_booking_run`, `propose_never_billed_vendors`, `propose_descriptor_aliases`
+- **Group Tools:** `set_group_structure`, `report_group_consolidated`
+- **Close Record:** `record_close`
+- **Report Pages:** `build_report_page` (a finished HTML page for an Artifact)
+- **Xero 1099:** `report_1099` (Xero only)
+- **Stripe Tools:** `stripe_add_discount`, `stripe_adjust_customer_balance`, `stripe_apply_outside_payment`, `stripe_ar_aging`, `stripe_book_deferral_journal`, `stripe_book_payout`, `stripe_book_period_summary`, `stripe_book_revrec_journal`, `stripe_cancel_subscription`, `stripe_check_new_subscription`, `stripe_check_subscription_change`, `stripe_check_subscription_item`, `stripe_create_credit_note`, `stripe_create_customer`, `stripe_create_invoice`, `stripe_get_payout_breakdown`, `stripe_get_revenue_mappings`, `stripe_list_out_of_band_payments`, `stripe_list_payouts`, `stripe_list_products`, `stripe_list_subscriptions`, `stripe_mark_invoice_uncollectible`, `stripe_match_payment`, `stripe_onboarding_assess`, `stripe_opening_balances`, `stripe_pause_subscription`, `stripe_payment_method_status`, `stripe_propose_deferral_journal`, `stripe_propose_period_summary`, `stripe_propose_revrec_journal`, `stripe_provider_payable_report`, `stripe_remove_revenue_mapping`, `stripe_reverse_period_summary`, `stripe_revrec_mapping_csv`, `stripe_search_invoices`, `stripe_search_transactions`, `stripe_setup_accounts`, `stripe_status`, `stripe_tie_out`, `stripe_update_subscription_schedule`, `stripe_upsert_revenue_mapping`, `stripe_void_invoice`
+- **PDF Output Tools:** `qbo_generate_board_report`, `qbo_generate_close_report`, `qbo_generate_reconciliation_report`, `qbo_generate_issues_report`
+- **Attachment Tools:** `generate_attachment`, `request_attachment_upload`, `upload_attachable`, `get_attachments`
+- **Time Tracking:** `create_time_activity`
+
+**The full tool guide is in [reference/tools.md](reference/tools.md).** Read the part for a tool family before its first write in a conversation: sales documents and sending, voids and reconciled transactions, the shape of a transaction line, budgets, payroll, report templates, the library, and what to do when the bank feed holds a line. The index below says which tools exist; the guide says how to use them well.
+
