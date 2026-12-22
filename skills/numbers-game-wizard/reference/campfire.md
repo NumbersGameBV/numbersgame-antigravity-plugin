@@ -86,13 +86,13 @@ acts as, whether their changes need approval, and what they may read and write.
    away.
 4. Bank: `campfire_get_bank_accounts`, `campfire_search_bank_transactions`,
    `campfire_get_reconciliations` and `campfire_get_reconciliation`. On a draft
-   reconciliation, `campfire_match_reconciliation_transactions` pairs ledger
+   reconciliation, `campfire_match_reconciliation_lines` pairs ledger
    lines with statement lines, then `campfire_confirm_reconciliation` marks the
    selection reconciled: pass the whole selection, since a suggested match left
    out is dropped.
 5. Adjustments: `campfire_create_journal_entry` (debits equal credits; a
    `reversal_date` also posts the reversal). Across entities, on the combined
-   company: `campfire_create_intercompany_journal_entry`.
+   company: `campfire_create_intercompany_entry`.
 6. The checklist: `campfire_complete_close_task` marks a task prepared, with the
    journal entries that support it; `campfire_link_journal_to_task` links one.
    Review stays a person's step in Campfire.
@@ -102,10 +102,10 @@ acts as, whether their changes need approval, and what they may read and write.
    what.
 
 **Journal entries.** `campfire_search_journal_entries`,
-`campfire_get_journal_entry`, `campfire_search_intercompany_journal_entries`,
-`campfire_get_intercompany_journal_entry`. Change one with
-`campfire_update_journal_entry` or `campfire_update_intercompany_journal_entry`;
-`campfire_delete_journal_entry` and `campfire_delete_intercompany_journal_entry`
+`campfire_get_journal_entry`, `campfire_search_intercompany_entries`,
+`campfire_get_intercompany_entry`. Change one with
+`campfire_update_journal_entry` or `campfire_update_intercompany_entry`;
+`campfire_delete_journal_entry` and `campfire_delete_intercompany_entry`
 delete one permanently, with a reason. Campfire refuses to delete an entry in a
 closed period, one owned by a bill or invoice, and one linked to a close task.
 
