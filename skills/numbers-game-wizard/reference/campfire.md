@@ -1,8 +1,7 @@
 # Campfire — its own ledger connector
 
 Some clients keep their books in **Campfire** (a general ledger for
-multi-entity companies: one workspace holds several legal entities, with
-revenue recognition, budgets and a close checklist). The Campfire connector
+multi-entity companies: one workspace holds several legal entities). The Campfire connector
 serves them: every Campfire tool's name begins with campfire_. A Campfire
 company is never served by the QuickBooks or Xero tools, and the Campfire tools
 serve no other ledger.
@@ -37,7 +36,7 @@ acts as, whether their changes need approval, and what they may read and write.
 - **Waiting for approval is not an error.** When Campfire's approval rules hold
   a write, the answer says `pending_approval` with its draft queue number:
   nothing is booked until someone approves it in Campfire. Say so; never send
-  it again. `campfire_get_approvals` shows the queue.
+  it again. The user sees the queue in Campfire.
 - **An unclear answer is looked up, never re-sent blind.** When a write times
   out or Campfire fails, the next identical call does not send again: it looks
   the record up and answers `already_booked` when it was booked. When the
@@ -47,9 +46,12 @@ acts as, whether their changes need approval, and what they may read and write.
 - **Search before you create.** Campfire does not stop a second vendor of the
   same name, or a second booking of the same bill: look first with
   `campfire_get_vendors`, `campfire_search_bills` and `campfire_search_invoices`.
-- **Locked periods.** A write dated in a locked period is refused before it
-  reaches Campfire (`campfire_period_locked`); `campfire_get_lock_periods`
-  shows up to which date each entity is locked.
+- **Locked periods.** Campfire refuses a write dated in a locked period, and
+  nothing is booked (`campfire_period_locked`). The locked periods cannot be
+  read in advance: ask the user when the date may be in a closed month.
+- **Some parts are done in Campfire itself.** Campfire does not open the parts
+  under "Closed to NumbersGame" below: never promise them, and tell the user to
+  do them in Campfire.
 - **Lines replace lines.** An update that passes `lines` replaces every line:
   read the record first and send the full list, each kept line with its
   `line_id`.
@@ -69,14 +71,14 @@ acts as, whether their changes need approval, and what they may read and write.
 **Month-end close, one entity** (the entity, or the combined company with
 `entity_id`):
 
-1. `campfire_get_lock_periods` and `campfire_get_close_checklist`: what is
-   closed, and what is still open on the month's checklist.
+1. Ask the user what is still open on the month's close checklist in Campfire:
+   it cannot be read from here.
 2. `campfire_trial_balance` (or `campfire_trial_balance_summary`, a cheap check
    that the month has data and balances), `campfire_income_statement`,
-   `campfire_balance_sheet` and `campfire_cash_flow`; `campfire_general_ledger`
-   for an account's postings with a running balance;
-   `campfire_search_transactions` for every posted line by account, vendor,
-   department, tag or journal. Flux and budget against actual:
+   `campfire_balance_sheet`, and `campfire_cash_flow` when the workspace has that
+   feature in Campfire (else it is refused); `campfire_general_ledger` for an
+   account's postings with a running balance; `campfire_search_transactions` for
+   every posted line by account, vendor, department, tag or journal. Flux:
    `campfire_comparative_income_statement` and
    `campfire_comparative_balance_sheet`.
 3. Aging: `campfire_aging` (AR or AP, as of a date). Campfire has no aging
@@ -85,18 +87,13 @@ acts as, whether their changes need approval, and what they may read and write.
    balance and show the difference: a lead to explain, never something to post
    away.
 4. Bank: `campfire_get_bank_accounts`, `campfire_search_bank_transactions`,
-   `campfire_get_reconciliations` and `campfire_get_reconciliation`. On a draft
-   reconciliation, `campfire_match_reconciliation_lines` pairs ledger
-   lines with statement lines, then `campfire_confirm_reconciliation` marks the
-   selection reconciled: pass the whole selection, since a suggested match left
-   out is dropped.
+   `campfire_get_reconciliations` and `campfire_get_reconciliation` (its
+   statement lines, their matches and the difference). Say what does not match;
+   the user matches and confirms the reconciliation in Campfire.
 5. Adjustments: `campfire_create_journal_entry` (debits equal credits; a
    `reversal_date` also posts the reversal). Across entities, on the combined
    company: `campfire_create_intercompany_entry`.
-6. The checklist: `campfire_complete_close_task` marks a task prepared, with the
-   journal entries that support it; `campfire_link_journal_to_task` links one.
-   Review stays a person's step in Campfire.
-7. What changed since the last close: `campfire_list_recent_changes` with
+6. What changed since the last close: `campfire_list_recent_changes` with
    `since` (record ids and the kind of change, kept 400 days); read each record
    with its own tool. `campfire_get_audit_log` shows who changed and approved
    what.
@@ -139,26 +136,33 @@ delete is refused while payments or applications are against the record: those
 are undone in Campfire first. Customers and products:
 `campfire_get_customers`, `campfire_get_products`.
 
-**Revenue, assets and budgets.** Contracts on the original model:
+**Revenue and assets.** Contracts on Campfire's original model:
 `campfire_search_contracts`, `campfire_get_contract`,
-`campfire_get_contract_line_items`, `campfire_search_revenue_transactions`; on
-Revenue 2.0: `campfire_search_revenue_contracts`,
-`campfire_get_revenue_contract_items`. Fixed assets:
-`campfire_get_fixed_assets`, `campfire_get_fixed_asset_classes`; amortization
-schedules: `campfire_get_amortizations`. Budgets: `campfire_get_budgets`,
-`campfire_get_budget_amounts`, `campfire_create_budget` (every amount starts at
-zero), `campfire_set_budget_amounts`, `campfire_update_budget` (Campfire zeroes
-every amount on a header change; the tool puts them back and names any it
-could not).
+`campfire_get_contract_line_items`, `campfire_search_revenue_transactions`.
+Fixed assets: `campfire_get_fixed_assets`, `campfire_get_fixed_asset_classes`.
 
 **Chart and dimensions.** `campfire_get_accounts`,
-`campfire_get_account_settings` (the default AP, AR and other accounts),
 `campfire_get_departments`, `campfire_get_custom_fields`. Tags:
 `campfire_get_tags`, `campfire_get_tag_groups`, `campfire_create_tag`,
 `campfire_update_tag`, `campfire_delete_tag` (every record loses it),
 `campfire_create_tag_group`, `campfire_update_tag_group`,
 `campfire_delete_tag_group` (its tags are kept, ungrouped). Files on a record:
 `campfire_list_record_attachments` lists them; the files are read in Campfire.
+
+**Closed to NumbersGame: the user does these in Campfire itself.** The tools
+exist, but Campfire refuses them, and reconnecting does not help:
+- Not open to a connection made by signing in to Campfire: matching and
+  confirming a bank reconciliation (`campfire_match_reconciliation_lines`,
+  `campfire_confirm_reconciliation`); budgets (`campfire_get_budgets`,
+  `campfire_get_budget_amounts`, `campfire_create_budget`,
+  `campfire_update_budget`, `campfire_set_budget_amounts`); the approval queue
+  (`campfire_get_approvals`); the default account settings
+  (`campfire_get_account_settings`); a contract's bundles.
+- No API that answers: the close checklist (`campfire_get_close_checklist`,
+  `campfire_complete_close_task`, `campfire_link_journal_to_task`), the locked
+  periods (`campfire_get_lock_periods`), amortization schedules
+  (`campfire_get_amortizations`) and Revenue 2.0 contracts
+  (`campfire_search_revenue_contracts`, `campfire_get_revenue_contract_items`).
 
 **With the other connectors.**
 - **Plaid bank feed:** `campfire_post_plaid_feed` sends the firm's Plaid lines
@@ -185,10 +189,12 @@ what happened in one line and that step, and never retry it unchanged.
   connects Campfire again on the Campfire page in NumbersGame; the companies
   are kept.
 - `campfire_insufficient_scope`, `campfire_permission_denied`: the connection
-  or the Campfire user who connected lacks that access; reconnect with it.
+  or the Campfire user who connected lacks that access; reconnect with it. When
+  the answer says Campfire does not open this to connected apps, reconnecting
+  does not help: the user does it in Campfire.
 - `campfire_entity_mismatch`: the record is another entity's; use that
   entity's company, or the combined company.
-- `campfire_period_locked`: book in an open period, or reopen the period in
+- `campfire_period_locked`: nothing was booked; book in an open period, or reopen the period in
   Campfire first.
 - `campfire_confirm_invalid`: ask for a fresh preview and confirm with its new
   token.
