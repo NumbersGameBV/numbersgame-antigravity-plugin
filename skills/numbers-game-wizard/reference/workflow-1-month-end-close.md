@@ -137,7 +137,7 @@ fix or name it before generating.
 
 3. **Issues Report PDF** — all findings with severity, proposed actions, resolved items
 
-4. **Board Report PDF** (if requested) — financial snapshot with written insights, burn/runway, risk flags, recommendations
+4. **Board Report PDF** (if requested) — financial snapshot with assistant-written insights, burn/runway, risk flags, recommendations
 
 5. **Stakeholder Questions** (if requested) — see Stakeholder Questions Workflow
 
