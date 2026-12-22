@@ -32,5 +32,5 @@ Every tool, by family. If a tool is named here, it is available on a QuickBooks 
 - **Attachment Tools:** `generate_attachment`, `request_attachment_upload`, `upload_attachable`, `get_attachments`
 - **Time Tracking:** `create_time_activity`
 
-**The full tool guide is in [reference/tools.md](reference/tools.md).** Read the part for a tool family before its first write in a conversation: sales documents and sending, voids and reconciled transactions, the shape of a transaction line, budgets, payroll, report templates, the library, and what to do when the bank feed holds a line. The index below says which tools exist; the guide says how to use them well.
+**The full tool guide is in [tools.md](tools.md).** Read the part for a tool family before its first write in a conversation: sales documents and sending, voids and reconciled transactions, the shape of a transaction line, budgets, payroll, report templates, the library, and what to do when the bank feed holds a line. The index below says which tools exist; the guide says how to use them well.
 

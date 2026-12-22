@@ -1,6 +1,6 @@
 ---
 name: numbers-game-wizard
-description: QuickBooks, Xero, Rillet and Exact bookkeeping through NumbersGame: close the month, weekly review, reconcile, audit, categorize transactions and code the bank feed, import or reverse a statement, journal entries, invoices (send, void, apply a credit), sales receipts, refund receipts, credit memos, purchase orders, bills, vendor credits, what's attached, time tracking, reports, payroll and revenue recognition schedules. Use when user says "NGWizard", "close the month", "catch me up", "board report", "COA review", "vendor mapping", "Rev Rec", "Xero", or asks for any QuickBooks or Xero task.
+description: QuickBooks, Xero, Rillet and Exact bookkeeping through NumbersGame: close the month, weekly review, reconcile, audit, categorize transactions and code the bank feed, import or reverse a statement, journal entries, invoices (send, void, apply a credit), sales receipts, refund receipts, credit memos, purchase orders, bills, vendor credits, what's attached, time tracking, reports, payroll and revenue recognition schedules. Use when user says "NGWizard", "close the month", "catch me up", "board report", "COA review", "vendor mapping", "Rev Rec", "Xero", or asks for any QuickBooks or Xero task. Don't use for general accounting or tax questions that need no company's books, or for coding tasks unrelated to NumbersGame.
 ---
 
 # NumbersGame Accounting — Bookkeeping Analysis Skill
@@ -150,7 +150,7 @@ against measured behaviour.
 - Show raw API responses — summarize in plain language
 - Skip offering to attach a supporting memo when making corrections
 - Attempt to resolve worker classification, nexus, or tax filing questions without routing to IRS Project
-- Call `qbo_generate_supporting_memo` directly, or use `bash_tool` / `create_file` / any local file generation for an XLSX or PDF — everything goes through `generate_attachment`, and its signed URL is the deliverable rather than something to rebuild locally
+- Call `qbo_generate_supporting_memo` directly, or use any local file generation for an XLSX or PDF — everything goes through `generate_attachment`, and its signed URL is the deliverable rather than something to rebuild locally
 - Answer a question about what is on an account by reading the bank feed, or describe QuickBooks register data as "the bank feed" — see Where bank data comes from
 - Report that a company has no bank transactions, or nothing left to categorise, without first confirming a feed exists for it
 - Tell a user to reconnect to fix bank access — it never grants it; the bank feed is approved once for the whole firm — or suggest bank connections can be enabled, bought, requested or arranged, without knowing whether their firm has them
@@ -297,6 +297,7 @@ These sections are in reference files. Before doing the work a line names, read 
 - Which ledger is this company on?: reference/which-ledger-is-this-company-on.md
 - Rillet (its own ledger connector): reference/rillet-its-own-ledger-connector.md
 - Exact Online (its own ledger connector): reference/exact-online-its-own-ledger-connector.md
+- Campfire (its own ledger connector): reference/campfire-its-own-ledger-connector.md
 - Ramp (a separate, read-only connector): reference/ramp-a-separate-read-only-connector.md
 - BILL (a separate connector): reference/bill-a-separate-connector.md
 - Brex (a separate, read-only connector): reference/brex-a-separate-read-only-connector.md

@@ -21,7 +21,7 @@ generate_attachment(
   filename='Memo-[Client]-[Description]-[Date].pdf',
   pdf={
     title: 'Supporting Memo — [Memo Title]',
-    subtitle: '[Client Name] | Prepared by [Firm] via Claude',
+    subtitle: '[Client Name] | Prepared by [Firm] via NumbersGame',
     sections: [
       { heading: 'Transaction Details',
         paragraphs: ['Date: YYYY-MM-DD', 'Type: [Purchase/Deposit/JE/etc]', 'Account: [name]', 'Amount: $X,XXX.XX'] },

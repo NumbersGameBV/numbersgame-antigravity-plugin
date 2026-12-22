@@ -119,7 +119,7 @@ fix or name it before generating.
    - List of adjusting entries made
    - Open items remaining
 
-2. **Close Package Excel (XLSX)** — use `generate_attachment(format='xlsx')`. Never use `bash_tool` or `create_file`. The signed download URL returned by `generate_attachment` is both the `upload_attachable` source and the user-facing download link.
+2. **Close Package Excel (XLSX)** — use `generate_attachment(format='xlsx')`. Never generate the file locally. The signed download URL returned by `generate_attachment` is both the `upload_attachable` source and the user-facing download link.
    - **Filename:** `{Firm Name} - Close Package - {Client Name} - {YYYY-MM}.xlsx`, where `{YYYY-MM}` is the close month. Firm name is pulled from the MCP company profile; fall back to the firm named in COMPANYNAME.md if unavailable.
    - **Scope:** current calendar year through the **close month** (the most recent completed month being closed — e.g. closing May in June → through May). Columns by month, January → close month, plus a YTD Total column. **Never include the current partial calendar month.**
    - **Accounting basis:** accrual (per COMPANYNAME.md `accounting_method`); state the basis on each statement.
@@ -137,7 +137,7 @@ fix or name it before generating.
 
 3. **Issues Report PDF** — all findings with severity, proposed actions, resolved items
 
-4. **Board Report PDF** (if requested) — financial snapshot with Claude-written insights, burn/runway, risk flags, recommendations
+4. **Board Report PDF** (if requested) — financial snapshot with written insights, burn/runway, risk flags, recommendations
 
 5. **Stakeholder Questions** (if requested) — see Stakeholder Questions Workflow
 
