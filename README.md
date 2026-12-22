@@ -49,6 +49,9 @@ Antigravity offers new versions of the plugin when we publish them.
   Online administration: reports and the general ledger, customers and
   suppliers, items, sales and purchase orders, quotations, sales invoices,
   journal entries, projects and hours.
+- **Campfire (optional)**: works in a client's Campfire workspace, per entity
+  and consolidated: reports, journal entries, bills, invoices and memos,
+  vendors, budgets, bank reconciliations and the close checklist.
 - **Shopify (optional)**: read-only. Books a client's Shopify sales as one
   summary journal per period, after you approve it.
 - **BILL (optional)**: reads a client's BILL organisation (bills, payments,
@@ -71,8 +74,8 @@ dry-run first so you see every line before anything is written.
 
 | Component | What it is |
 |---|---|
-| `skills/numbers-game-wizard/` | The NumbersGame Wizard skill: `SKILL.md`, and reference files the agent opens when a job needs them: Xero, Rillet, Exact Online, Ramp, BILL, Brex, email and documents, Stripe, the full tool guide, and six workflows (vendor mapping, bank CSV import, budget against actual, books health check, workbook tie-out, group consolidation). |
-| `mcp_config.json` | Ten remote MCP servers: `main` at `https://mcp.numbersgame.xyz/mcp` (QuickBooks Online, Xero, bank feed, Stripe), `ramp` at `https://ramp.numbersgame.xyz/mcp` (Ramp, read-only), `square` at `https://square.numbersgame.xyz/mcp` (Square), `shopify` at `https://shopify.numbersgame.xyz/mcp` (Shopify, read-only), `bill` at `https://bill.numbersgame.xyz/mcp` (BILL), `brex` at `https://brex.numbersgame.xyz/mcp` (Brex, read-only), `rillet` at `https://rillet.numbersgame.xyz/mcp` (Rillet), `exact` at `https://exact.numbersgame.xyz/mcp` (Exact Online), `campfire` at `https://campfire.numbersgame.xyz/mcp` (Campfire) and `email-drive` at `https://workspace.numbersgame.xyz/mcp` (Email & Drive). |
+| `skills/numbers-game-wizard/` | The NumbersGame Wizard skill: `SKILL.md`, and reference files the agent opens when a job needs them: Xero, Rillet, Exact Online, Campfire, Ramp, BILL, Brex, email and documents, Stripe, the full tool guide, and six workflows (vendor mapping, bank CSV import, budget against actual, books health check, workbook tie-out, group consolidation). |
+| `mcp_config.json` | Ten remote MCP servers: `ng` at `https://mcp.numbersgame.xyz/mcp` (QuickBooks Online, Xero, bank feed, Stripe), `ng-ramp` at `https://ramp.numbersgame.xyz/mcp` (Ramp, read-only), `ng-square` at `https://square.numbersgame.xyz/mcp` (Square), `ng-shopify` at `https://shopify.numbersgame.xyz/mcp` (Shopify, read-only), `ng-bill` at `https://bill.numbersgame.xyz/mcp` (BILL), `ng-brex` at `https://brex.numbersgame.xyz/mcp` (Brex, read-only), `ng-rillet` at `https://rillet.numbersgame.xyz/mcp` (Rillet), `ng-exact` at `https://exact.numbersgame.xyz/mcp` (Exact Online), `ng-camp` at `https://campfire.numbersgame.xyz/mcp` (Campfire) and `ng-email` at `https://workspace.numbersgame.xyz/mcp` (Email & Drive). |
 | `.antigravity-plugin/plugin.json`, `assets/logo.png` | The plugin manifest and logo. |
 
 All ten servers are **remote**, reached over HTTPS (streamable HTTP). The plugin
@@ -157,15 +160,21 @@ Full details, retention periods and your rights:
 - Documentation: <https://app.numbersgame.xyz/guide>
 - Support: <https://app.numbersgame.xyz/support> or support@numbersgame.xyz
 - Privacy policy: <https://app.numbersgame.xyz/legal/privacy>
-- Terms (End-User Licence Agreement): <https://www.numbersgame.xyz/license.html>
+- Terms of the NumbersGame service (End-User Licence Agreement): <https://www.numbersgame.xyz/license.html>
 - Privacy questions: privacy@numbersgame.xyz
 
 ## Licence
 
-Proprietary. See [LICENSE](LICENSE).
+Copyright 2026 Numbers Game B.V. The contents of this repository are licensed
+under the Apache License, Version 2.0. See [LICENSE](LICENSE).
+
+The licence covers this repository only. It does not cover the NumbersGame
+service, which the plugin connects to and which has its own
+[End-User Licence Agreement](https://www.numbersgame.xyz/license.html), and it
+grants no right to use the NumbersGame name, logo or trademarks.
 
 ## Keeping the skill current (maintainers)
 
 The skill's master copy lives in the NumbersGame app. This plugin is rendered
 from the live skill by `scripts/render-antigravity-plugin.ts` in the NumbersGame
-app repository, with the same version number as the NumbersGame plugin for Claude.
+app repository. The version is 1, the skill's version, and a revision of this plugin.

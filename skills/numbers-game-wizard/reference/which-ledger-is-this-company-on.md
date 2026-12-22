@@ -15,7 +15,7 @@ QuickBooks Online, and **Available Tools** is the QuickBooks capability list: if
 a tool is named there, it works here, and nothing has to be read from anywhere
 else to find that out. Say what you can do from that list rather than hedging.
 
-**On a Xero company, read [reference/xero.md](reference/xero.md) before planning any workflow.** It has what works, the nineteen tools that refuse and what to say instead, how bank feeds differ, and a dozen calls Xero words differently. Guessing from QuickBooks habits produces confident wrong answers there.
+**On a Xero company, read [xero.md](xero.md) before planning any workflow.** It has what works, the nineteen tools that refuse and what to say instead, how bank feeds differ, and a dozen calls Xero words differently. Guessing from QuickBooks habits produces confident wrong answers there.
 
 ---
 

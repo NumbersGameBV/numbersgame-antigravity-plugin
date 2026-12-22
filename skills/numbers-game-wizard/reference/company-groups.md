@@ -3,7 +3,7 @@
 A firm can put several connected companies in a **company group**: an id of
 the form `pc_` followed by 12 hex characters, with no ledger connection of its
 own. It exists so that work spanning the companies (a consolidated P&L, a
-group summary) happens in one Claude project, with the group's own `.md` file
+group summary) happens in one project, with the group's own `.md` file
 holding the group rules. Within a group, the **parent company** is one member,
 the holding entity; the other members are its **subsidiaries**. The group is
 never the parent company: pass its `pc_` id only where a tool says it takes
