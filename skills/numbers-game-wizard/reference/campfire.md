@@ -13,7 +13,7 @@ user may open, with its workspace, entity and currency.
 | Company | realm_id | What it is |
 |---|---|---|
 | Entity | `campfire_<workspace>_<entity>` | One legal entity: only its records, and reports for it alone. |
-| Combined | `campfire_<workspace>` | The whole workspace as one company. Reads cover every entity (pass `entity_id` for one); every write names its entity with `entity_id`. |
+| Combined | `campfire_<workspace>` | The whole workspace as one company. Reads cover every entity (pass `entity_id` for one); a new booking names its entity with `entity_id`. |
 | Group | `pc_…` | The workspace as a company group: reads every entity, like the combined company. |
 
 Never guess a realm_id: take it from the company's .md file or
@@ -33,22 +33,32 @@ acts as, whether their changes need approval, and what they may read and write.
   did not keep" and name each one. The record exists: never create it
   again. Tell the user which fields were not kept, and correct them with the
   update tool or in Campfire.
-- **Waiting for approval is not an error.** When Campfire's approval rules hold
-  a write, the answer says `pending_approval` with its draft queue number:
-  nothing is booked until someone approves it in Campfire. Say so; never send
-  it again. The user sees the queue in Campfire.
+- **Waiting for approval is not an error, and not booked.** When Campfire's
+  approval rules hold a write, the answer says `pending_approval` with its draft
+  queue number: nothing is booked until someone approves it in Campfire, and
+  only the user can see there whether that happened. Say that it waits for
+  approval; never send it again. The same call within 24 hours is not sent: it
+  answers that the write already waits. Only when the user says the draft was
+  rejected in Campfire, repeat the call with `confirm_not_booked: true`.
 - **An unclear answer is looked up, never re-sent blind.** When a write times
-  out or Campfire fails, the next identical call does not send again: it looks
-  the record up and answers `already_booked` when it was booked. When the
-  lookup cannot tell, it refuses with `campfire_write_unconfirmed` and names
-  the list to check in Campfire; only if the record is not there, repeat the
-  same call with `confirm_not_booked: true`.
-- **Search before you create.** Campfire does not stop a second vendor of the
-  same name, or a second booking of the same bill: look first with
-  `campfire_get_vendors`, `campfire_search_bills` and `campfire_search_invoices`.
-- **Locked periods.** Campfire refuses a write dated in a locked period, and
-  nothing is booked (`campfire_period_locked`). The locked periods cannot be
-  read in advance: ask the user when the date may be in a closed month.
+  out or Campfire fails, the next identical call looks the record up first: it
+  answers `already_booked` when it was booked, and sends it only when it was
+  not. When the lookup cannot tell, it refuses with `campfire_write_unconfirmed`
+  and names the list to check in Campfire; only if the record is neither there
+  nor in Campfire's approval queue, repeat the same call with
+  `confirm_not_booked: true`.
+- **Search before you create.** Campfire refuses a second vendor or customer
+  with exactly the same name and gives the existing id, but another spelling or
+  other capitals make a second record: look first with `campfire_get_vendors`
+  (`vendor_type` is `vendor`, `customer` or `employee`, in lower case). It
+  refuses a bill number the vendor already has, but not the same invoice or
+  credit memo twice: look first with `campfire_search_bills`,
+  `campfire_search_invoices` and `campfire_search_credit_memos`.
+- **Locked periods.** A write dated in a locked period is refused, and nothing
+  is booked (`campfire_period_locked`). `campfire_get_lock_periods` shows only
+  the lock of the whole workspace; an entity can have its own, later lock, which
+  only Campfire itself shows. So never tell the user that a period is open: ask
+  when the date may be in a closed month.
 - **Some parts are done in Campfire itself.** Campfire does not open the parts
   under "Closed to NumbersGame" below: never promise them, and tell the user to
   do them in Campfire.
@@ -59,9 +69,10 @@ acts as, whether their changes need approval, and what they may read and write.
   tags and departments are shared by every entity.
 - **Lists stop early.** A search returns at most `limit` rows and says
   `truncated` when Campfire had more: narrow the filters rather than raising
-  the limit. Journal entry and transaction searches without dates read the
-  whole history. **Totals come from reports**, never from pages of a search
-  added up.
+  the limit. A `truncated` list that is short or empty does not mean there is
+  nothing more: say so. Journal entry and transaction searches without dates
+  read the whole history. **Totals come from reports**, never from pages of a
+  search added up.
 - **One call at a time.** Campfire allows 10 calls a second per connection;
   run a series of writes one after another, never in parallel.
 - **Nothing moves money and nothing is approved.** No tool pays a bill,
@@ -71,8 +82,10 @@ acts as, whether their changes need approval, and what they may read and write.
 **Month-end close, one entity** (the entity, or the combined company with
 `entity_id`):
 
-1. Ask the user what is still open on the month's close checklist in Campfire:
-   it cannot be read from here.
+1. `campfire_get_close_checklist` for the month: its tasks, their status and
+   linked journal entries. An entity company sees its own tasks and the whole
+   workspace's. Say what is still open; the user completes the tasks and links
+   journal entries to them in Campfire.
 2. `campfire_trial_balance` (or `campfire_trial_balance_summary`, a cheap check
    that the month has data and balances), `campfire_income_statement`,
    `campfire_balance_sheet`, and `campfire_cash_flow` when the workspace has that
@@ -117,12 +130,13 @@ and its journal entry. A vendor's credit: `campfire_search_debit_memos`,
 `campfire_reopen_debit_memo`, `campfire_delete_debit_memo`, and
 `campfire_mark_debit_memo_used` to clear it against a refund already in the
 ledger. Vendors: `campfire_get_vendors` (vendors, customers and employees in
-one directory), `campfire_create_vendor`, `campfire_update_vendor`.
+one directory), `campfire_create_vendor`, `campfire_update_vendor` (changes a
+customer too).
 
 **Receivables.** `campfire_search_invoices`, `campfire_get_invoice`,
 `campfire_get_invoice_payments`. `campfire_create_invoice` books an invoice
-and does **not** email it; Campfire's API has no way to send an invoice, so it
-is sent from Campfire. Change, void, reopen or delete: `campfire_update_invoice`,
+and does **not** email it; no tool sends an invoice, so it is sent from
+Campfire. Change, void, reopen or delete: `campfire_update_invoice`,
 `campfire_void_invoice`, `campfire_reopen_invoice`, `campfire_delete_invoice`.
 Credits: `campfire_search_credit_memos`, `campfire_get_credit_memo`,
 `campfire_create_credit_memo`, `campfire_update_credit_memo`,
@@ -133,8 +147,9 @@ emails a credit memo to the customer in two calls**: the first returns a
 preview (recipient, memo, amount) and a `confirm_token` and sends nothing; show
 the preview, and call again with the token only on the user's yes. A void or a
 delete is refused while payments or applications are against the record: those
-are undone in Campfire first. Customers and products:
-`campfire_get_customers`, `campfire_get_products`.
+are undone in Campfire first. Customers: `campfire_create_customer`,
+`campfire_get_customers` for the whole list, and `campfire_get_vendors` with
+`vendor_type: customer` to find one by name. Products: `campfire_get_products`.
 
 **Revenue and assets.** Contracts on Campfire's original model:
 `campfire_search_contracts`, `campfire_get_contract`,
@@ -153,33 +168,44 @@ Fixed assets: `campfire_get_fixed_assets`, `campfire_get_fixed_asset_classes`.
 exist, but Campfire refuses them, and reconnecting does not help:
 - Not open to a connection made by signing in to Campfire: matching and
   confirming a bank reconciliation (`campfire_match_reconciliation_lines`,
-  `campfire_confirm_reconciliation`); budgets (`campfire_get_budgets`,
+  `campfire_confirm_reconciliation`); completing a close task and linking a
+  journal entry to it (`campfire_complete_close_task`,
+  `campfire_link_journal_to_task`); budgets (`campfire_get_budgets`,
   `campfire_get_budget_amounts`, `campfire_create_budget`,
   `campfire_update_budget`, `campfire_set_budget_amounts`); the approval queue
   (`campfire_get_approvals`); the default account settings
   (`campfire_get_account_settings`); a contract's bundles.
-- No API that answers: the close checklist (`campfire_get_close_checklist`,
-  `campfire_complete_close_task`, `campfire_link_journal_to_task`), the locked
-  periods (`campfire_get_lock_periods`), amortization schedules
+- No API that answers: amortization schedules
   (`campfire_get_amortizations`) and Revenue 2.0 contracts
   (`campfire_search_revenue_contracts`, `campfire_get_revenue_contract_items`).
 
 **With the other connectors.**
 - **Plaid bank feed:** `campfire_post_plaid_feed` sends the firm's Plaid lines
   for an entity company into the Campfire bank account chosen for each Plaid
-  account on NumbersGame's bank-feed page; Campfire's own rules code them. It
-  is refused with `campfire_bank_account_fed` when Campfire feeds that account
-  itself: one feed per account. `dry_run: true` shows what would be sent.
+  account on NumbersGame's bank-feed page; Campfire's own rules code them, and a
+  line no rule codes is booked against Uncategorized. It is refused with
+  `campfire_bank_account_fed` when Campfire feeds that account itself: one feed
+  per account. `dry_run: true` shows what would be sent.
 - **Stripe, Square and Shopify** book their period totals and payouts into a
   Campfire **entity** (not the group or the combined company) with their own
-  tools and steps, as for QuickBooks or Xero, as journal entries. Stripe is
-  refused with `campfire_native_stripe_active` when Campfire already takes that
-  entity's invoice payments through Stripe: the user keeps one of the two. A
-  booking Campfire's approval rules hold is reported as waiting for approval.
+  tools and steps, as for QuickBooks or Xero, as journal entries without
+  classes. Map accounts by the id `campfire_get_accounts` shows, not the account
+  number; a missing account is created in Campfire. Stripe is refused with
+  `campfire_native_stripe_active` when Campfire already takes that entity's
+  invoice payments through Stripe: the user keeps one of the two. A booking
+  Campfire's approval rules hold is waiting for approval, not booked.
+- **Their payouts:** when the bank account has a feed, the payout is booked on
+  its bank line's own entry, which is coded to clearing; until that line is in
+  Campfire nothing is booked (`waiting_for_bank_line`). Only without a feed does
+  it get an entry of its own.
+- **Their entry was deleted by hand in Campfire:** reverse the period, which
+  frees it, and book it again. A payout says that its entry was deleted: book it
+  again with `resolve_pending: true` only when the user confirms the deposit is
+  not in the books another way.
 - **BILL:** `bill_tie_out_ledger` and `bill_find_in_ledger` compare BILL's
   bills with the Campfire company's bills.
 - **Email & Drive** serve a Campfire company as any other.
-- Ramp and Brex are read on their own: they are not compared with Campfire.
+- **Ramp and Brex** do not serve a Campfire company: their tools refuse it.
 
 **Refusals and failures.** Every refusal names its way forward: give the user
 what happened in one line and that step, and never retry it unchanged.
