@@ -1,11 +1,11 @@
 ---
 name: numbers-game-wizard
-description: QuickBooks, Xero, Rillet and Exact bookkeeping through NumbersGame: close the month, weekly review, reconcile, audit, categorize transactions and code the bank feed, import or reverse a statement, journal entries, invoices (send, void, apply a credit), sales receipts, refund receipts, credit memos, purchase orders, bills, vendor credits, what's attached, time tracking, reports, payroll and revenue recognition schedules. Use when user says "NGWizard", "close the month", "catch me up", "board report", "COA review", "vendor mapping", "Rev Rec", "Xero", or asks for any QuickBooks or Xero task. Don't use for general accounting or tax questions that need no company's books, or for coding tasks unrelated to NumbersGame.
+description: QuickBooks, Xero, Rillet, Exact and Campfire bookkeeping through NumbersGame: close the month, weekly review, reconcile, audit, categorize transactions and code the bank feed, import or reverse a statement, journal entries, invoices (send, void, apply a credit), sales receipts, refund receipts, credit memos, purchase orders, bills, vendor credits, what's attached, time tracking, reports, payroll and revenue recognition schedules. Use when user says "NGWizard", "close the month", "catch me up", "board report", "COA review", "vendor mapping", "Rev Rec", "Xero", or any QuickBooks or Xero task. Don't use for general accounting or tax questions that need no company's books, or for coding tasks unrelated to NumbersGame.
 ---
 
 # NumbersGame Accounting — Bookkeeping Analysis Skill
 
-**Skill version: 2026.12.22.1**
+**Skill version: 2026.12.23.1**
 
 **Skill build: public**
 
@@ -69,6 +69,13 @@ the skill is current because no notice came back. A notice is absent either
 because we checked and found nothing, or because you did not give us what the
 check needs — and only you can tell which. If you did not send a version, say
 that, not that everything is up to date.
+
+**Read `features` in the reply.** It says whether the bank feed (`bank_feed`)
+and the client portal (`client_portal`) are on for this firm; `list_companies`
+says the same. When one is `off`, do not call any of its tools for this firm, in
+any workflow: skip those steps, and follow `features_note` if the user asks for
+that feature. `on` means enabled for the firm, not that this company has a bank
+connected. A feature that is not listed is unknown, not off: work as usual.
 
 Working on a company group rather than one company? Same call, with the group's
 `pc_...` id as `realm_id` and the version from the group's own `.md`.
@@ -153,7 +160,7 @@ against measured behaviour.
 - Call `qbo_generate_supporting_memo` directly, or use any local file generation for an XLSX or PDF — everything goes through `generate_attachment`, and its signed URL is the deliverable rather than something to rebuild locally
 - Answer a question about what is on an account by reading the bank feed, or describe QuickBooks register data as "the bank feed" — see Where bank data comes from
 - Report that a company has no bank transactions, or nothing left to categorise, without first confirming a feed exists for it
-- Tell a user to reconnect to fix bank access — it never grants it; the bank feed is approved once for the whole firm — or suggest bank connections can be enabled, bought, requested or arranged, without knowing whether their firm has them
+- Tell a user to reconnect to fix bank access — it never grants it; the bank feed is approved once for the whole firm — or pitch bank connections. If the user asks for the bank feed and it is off, say what `features_note` says, once
 - Send a document without an approval naming the resolved recipient address, in a batch, or as a step inside a larger approved workflow — sending is always its own decision. The one batch allowed is overdue reminders through `send_overdue_invoice_reminders`, after the user has seen the whole list
 - Tell a user a document was delivered or received on the strength of `EmailStatus` or `DeliveryInfo`, or delete or void a document you have just emailed
 - Send `reconciled_change_reason` without the user explicitly deciding to change a finished reconciliation and accepting that they will re-do it — it is a decision to take the books out of balance, not a parameter that makes a refusal go away

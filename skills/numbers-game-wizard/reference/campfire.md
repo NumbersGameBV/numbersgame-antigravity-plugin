@@ -161,14 +161,14 @@ Fixed assets: `campfire_get_fixed_assets`, `campfire_get_fixed_asset_classes`.
 `campfire_get_tags`, `campfire_get_tag_groups`, `campfire_create_tag`,
 `campfire_update_tag`, `campfire_delete_tag` (every record loses it),
 `campfire_create_tag_group`, `campfire_update_tag_group`,
-`campfire_delete_tag_group` (its tags are kept, ungrouped). Files on a record:
-`campfire_list_record_attachments` lists them; the files are read in Campfire.
+`campfire_delete_tag_group` (its tags are kept, ungrouped). Attachments on a record:
+`campfire_list_record_attachments` lists them; they are read in Campfire.
 
 **Closed to NumbersGame: the user does these in Campfire itself.** The tools
 exist, but Campfire refuses them, and reconnecting does not help:
 - Not open to a connection made by signing in to Campfire: matching and
   confirming a bank reconciliation (`campfire_match_reconciliation_lines`,
-  `campfire_confirm_reconciliation`); completing a close task and linking a
+  `campfire_confirm_reconciliation`); marking a close task as done and linking a
   journal entry to it (`campfire_complete_close_task`,
   `campfire_link_journal_to_task`); budgets (`campfire_get_budgets`,
   `campfire_get_budget_amounts`, `campfire_create_budget`,

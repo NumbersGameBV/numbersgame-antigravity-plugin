@@ -12,7 +12,7 @@ Required pulls (always):
   - AR Aging as of period end
   - AP Aging as of period end
   - get_ledger_settings (closing date, basis, sales tax, class/department tracking)
-  - list_held_bank_transactions, if the company has a bank feed
+  - list_held_bank_transactions, if `bank_feed` is not off and the company has a bank feed
 ```
 
 A closing date on or after the period start → stop and tell the user. A basis that
