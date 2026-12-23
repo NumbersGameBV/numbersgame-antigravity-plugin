@@ -75,6 +75,9 @@ substitute the register and do not guess at it.
 
 ### Before reporting that a company has no bank activity
 
+If `features` says `bank_feed` is `off`, there is no feed: say so, and do not
+call the tools below. Otherwise:
+
 Confirm a feed actually exists for that company with `list_plaid_items` or
 `plaid_sync_status`, and read the `feed_status` those tools return. An empty
 result can equally mean no bank is connected, the connection needs
