@@ -5,7 +5,7 @@ description: QuickBooks, Xero, Rillet, Exact and Campfire bookkeeping through Nu
 
 # NumbersGame Accounting — Bookkeeping Analysis Skill
 
-**Skill version: 2026.12.23.1**
+**Skill version: 2027.01.01.1**
 
 **Skill build: public**
 
